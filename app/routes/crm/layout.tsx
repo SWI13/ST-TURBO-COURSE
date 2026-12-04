@@ -3,7 +3,7 @@ import { Outlet, redirect, useSearchParams } from "react-router";
 import type { Route } from "./+types/layout";
 import { LeadDrawer } from "~/crm/lead-drawer";
 import { InstallBanner } from "~/crm/install";
-import { DemoBanner, Sidebar, Topbar } from "~/crm/shell";
+import { BottomNav, DemoBanner, Sidebar, Topbar } from "~/crm/shell";
 import { CrmProvider } from "~/crm/store";
 import { currentRevision, liveMode } from "~/server/events.server";
 import { snapshot } from "~/server/rpc/index.server";
@@ -64,12 +64,13 @@ export default function CrmLayout({ loaderData }: Route.ComponentProps) {
         <CrmProvider initial={loaderData.snapshot} live={loaderData.live}>
           <Sidebar collapsed={collapsed} onToggle={toggle} mobileOpen={mobileOpen} onMobileClose={() => setMobileOpen(false)} />
           <div className="flex-1 min-w-0 flex flex-col">
-            <Topbar onMenu={() => setMobileOpen(true)} />
+            <Topbar />
             <InstallBanner />
             <DemoBanner />
-            <main className="flex-1 min-w-0">
+            <main className="flex-1 min-w-0 pb-[calc(60px+env(safe-area-inset-bottom))] lg:pb-0">
               <Outlet />
             </main>
+            <BottomNav onMore={() => setMobileOpen(true)} />
           </div>
           <LeadDrawer leadId={leadId} onClose={closeLead} />
         </CrmProvider>

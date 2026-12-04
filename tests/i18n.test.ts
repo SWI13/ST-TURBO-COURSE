@@ -76,6 +76,8 @@ const dynamicKeys = [
   ...["overdue", "today", "upcoming", "done"].flatMap((s) => [`crm.followups.tab.${s}`, `crm.followups.empty.${s}`]),
   ...["all", "open", "unassigned", "no_next_step", "overdue", "neglected", "stale", "unread"].map((s) => `crm.leads.view.${s}`),
   ...["today", "7d", "30d", "90d", "month", "year", "custom"].map((s) => `crm.filters.range.${s}`),
+  ...["overview", "leads", "followups", "sales"].map((s) => `crm.navShort.${s}`),
+  ...["wolf", "lion", "eagle", "fox", "cub"].flatMap((s) => [`crm.tier.name.${s}`, `crm.tier.hint.${s}`]),
   ...["overview", "leads", "followups", "sales", "performance", "analytics", "lost", "courses", "team", "activity", "integrations", "settings", "groupWork", "groupAdmin"].map((s) => `crm.nav.${s}`),
 ];
 

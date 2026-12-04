@@ -143,6 +143,10 @@
   --line: var(--color-sand-300);
   --surface: #ffffff;
   --canvas: var(--color-sand-100);
+  --chart-ink: #191919;
+  --chart-ink-2: #666666;
+  --chart-grid: #e7e7e7;
+  --chart-axis: #c2c2c2;
   color: var(--ink);
   background: var(--canvas);
 }
@@ -341,21 +345,318 @@
     scrollbar-color: color-mix(in srgb, var(--ink) 18%, transparent) transparent;
   }
   /* ── Charts ──────────────────────────────────────────────────────────── */
-  .chart-grid line { stroke: #e7e7e7; }
-  .chart-axis { stroke: #c2c2c2; }
-  .chart-tick { fill: #666666; font-size: 11px; }
+  .chart-grid line { stroke: var(--chart-grid); }
+  .chart-axis { stroke: var(--chart-axis); }
+  .chart-tick { fill: var(--chart-ink-2); font-size: 11px; }
   .chart-tooltip {
-    @apply pointer-events-none absolute z-20 rounded-lg bg-white px-3 py-2 text-xs shadow-lift;
-    border: 1px solid rgb(11 11 11 / 0.1);
-    color: #191919;
+    @apply pointer-events-none absolute z-20 rounded-lg px-3 py-2 text-xs shadow-lift;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--chart-ink);
     min-width: 7rem;
   }
   /* Pipeline board columns */
   .board-col { min-width: 17rem; }
 }
 
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Dark mode: html.dark (set before paint by the script in root.tsx).
+   Surfaces and ink come from the variables above. Pale tints (50–200) become
+   dark tints of their hue and dark text shades (700–900) become light ones, so
+   badges, banners and alerts work unchanged. Mid shades (300–600) are kept:
+   they are used for solid buttons and dots with white text.
+   ───────────────────────────────────────────────────────────────────────────── */
+html.dark {
+  color-scheme: dark;
+}
+html.dark .theme-crm {
+  --accent-strong: #9c121a;
+  --ink: #e8e9eb;
+  --muted: #8d939c;
+  --line: #2a2d33;
+  --surface: #16181c;
+  --canvas: #0d0e11;
+  --chart-ink: #e8e9eb;
+  --chart-ink-2: #9aa0a8;
+  --chart-grid: #24272c;
+  --chart-axis: #3a3e45;
+
+  --color-sand-50: #1b1d21;
+  --color-sand-100: #131518;
+  --color-sand-200: #1d2025;
+  --color-sand-300: #2a2d33;
+  --color-sand-400: #3a3e45;
+  --color-navy-50: #1f2227;
+  --color-navy-100: #262a30;
+  --color-gold-100: color-mix(in oklab, var(--color-gold-500) 20%, #16181c);
+  --color-gold-600: var(--color-gold-300);
+}
+
+html.dark .theme-crm {
+  --color-rose-50: color-mix(in oklab, var(--color-rose-500) 13%, #16181c);
+  --color-rose-100: color-mix(in oklab, var(--color-rose-500) 20%, #16181c);
+  --color-rose-200: color-mix(in oklab, var(--color-rose-500) 32%, #16181c);
+  --color-rose-700: var(--color-rose-300);
+  --color-rose-800: var(--color-rose-300);
+  --color-rose-900: var(--color-rose-300);
+  --color-amber-50: color-mix(in oklab, var(--color-amber-500) 13%, #16181c);
+  --color-amber-100: color-mix(in oklab, var(--color-amber-500) 20%, #16181c);
+  --color-amber-200: color-mix(in oklab, var(--color-amber-500) 32%, #16181c);
+  --color-amber-700: var(--color-amber-300);
+  --color-amber-800: var(--color-amber-300);
+  --color-amber-900: var(--color-amber-300);
+  --color-emerald-50: color-mix(in oklab, var(--color-emerald-500) 13%, #16181c);
+  --color-emerald-100: color-mix(in oklab, var(--color-emerald-500) 20%, #16181c);
+  --color-emerald-200: color-mix(in oklab, var(--color-emerald-500) 32%, #16181c);
+  --color-emerald-700: var(--color-emerald-300);
+  --color-emerald-800: var(--color-emerald-300);
+  --color-emerald-900: var(--color-emerald-300);
+  --color-sky-50: color-mix(in oklab, var(--color-sky-500) 13%, #16181c);
+  --color-sky-100: color-mix(in oklab, var(--color-sky-500) 20%, #16181c);
+  --color-sky-200: color-mix(in oklab, var(--color-sky-500) 32%, #16181c);
+  --color-sky-700: var(--color-sky-300);
+  --color-sky-800: var(--color-sky-300);
+  --color-sky-900: var(--color-sky-300);
+  --color-teal-50: color-mix(in oklab, var(--color-teal-500) 13%, #16181c);
+  --color-teal-100: color-mix(in oklab, var(--color-teal-500) 20%, #16181c);
+  --color-teal-200: color-mix(in oklab, var(--color-teal-500) 32%, #16181c);
+  --color-teal-700: var(--color-teal-300);
+  --color-teal-800: var(--color-teal-300);
+  --color-teal-900: var(--color-teal-300);
+  --color-violet-50: color-mix(in oklab, var(--color-violet-500) 13%, #16181c);
+  --color-violet-100: color-mix(in oklab, var(--color-violet-500) 20%, #16181c);
+  --color-violet-200: color-mix(in oklab, var(--color-violet-500) 32%, #16181c);
+  --color-violet-700: var(--color-violet-300);
+  --color-violet-800: var(--color-violet-300);
+  --color-violet-900: var(--color-violet-300);
+  --color-fuchsia-50: color-mix(in oklab, var(--color-fuchsia-500) 13%, #16181c);
+  --color-fuchsia-100: color-mix(in oklab, var(--color-fuchsia-500) 20%, #16181c);
+  --color-fuchsia-200: color-mix(in oklab, var(--color-fuchsia-500) 32%, #16181c);
+  --color-fuchsia-700: var(--color-fuchsia-300);
+  --color-fuchsia-800: var(--color-fuchsia-300);
+  --color-fuchsia-900: var(--color-fuchsia-300);
+  --color-brand-50: color-mix(in oklab, var(--color-brand-500) 13%, #16181c);
+  --color-brand-100: color-mix(in oklab, var(--color-brand-500) 20%, #16181c);
+  --color-brand-200: color-mix(in oklab, var(--color-brand-500) 32%, #16181c);
+  --color-brand-700: var(--color-brand-300);
+  --color-brand-800: var(--color-brand-300);
+  --color-brand-900: var(--color-brand-300);
+  --color-orange-50: color-mix(in oklab, var(--color-orange-500) 13%, #16181c);
+  --color-orange-100: color-mix(in oklab, var(--color-orange-500) 20%, #16181c);
+  --color-orange-200: color-mix(in oklab, var(--color-orange-500) 32%, #16181c);
+  --color-orange-700: var(--color-orange-300);
+  --color-orange-800: var(--color-orange-300);
+  --color-orange-900: var(--color-orange-300);
+  --color-red-50: color-mix(in oklab, var(--color-red-500) 13%, #16181c);
+  --color-red-100: color-mix(in oklab, var(--color-red-500) 20%, #16181c);
+  --color-red-200: color-mix(in oklab, var(--color-red-500) 32%, #16181c);
+  --color-red-700: var(--color-red-300);
+  --color-red-800: var(--color-red-300);
+  --color-red-900: var(--color-red-300);
+  --color-green-50: color-mix(in oklab, var(--color-green-500) 13%, #16181c);
+  --color-green-100: color-mix(in oklab, var(--color-green-500) 20%, #16181c);
+  --color-green-200: color-mix(in oklab, var(--color-green-500) 32%, #16181c);
+  --color-green-700: var(--color-green-300);
+  --color-green-800: var(--color-green-300);
+  --color-green-900: var(--color-green-300);
+  --color-blue-50: color-mix(in oklab, var(--color-blue-500) 13%, #16181c);
+  --color-blue-100: color-mix(in oklab, var(--color-blue-500) 20%, #16181c);
+  --color-blue-200: color-mix(in oklab, var(--color-blue-500) 32%, #16181c);
+  --color-blue-700: var(--color-blue-300);
+  --color-blue-800: var(--color-blue-300);
+  --color-blue-900: var(--color-blue-300);
+}
+
+/* Classes that name a light colour directly */
+html.dark .theme-crm .bg-white { background-color: var(--surface); }
+html.dark .theme-crm .text-navy-900,
+html.dark .theme-crm .hover\:text-navy-900:hover { color: var(--ink); }
+html.dark .theme-crm .text-navy-700,
+html.dark .theme-crm .text-navy-600 { color: #c4c8cd; }
+html.dark .theme-crm .text-navy-500 { color: var(--muted); }
+html.dark .theme-crm .bg-navy-200 { background-color: #3a3e45; }
+html.dark .theme-crm .border-white { border-color: var(--surface); }
+html.dark .theme-crm .ring-white { --tw-ring-color: var(--surface); }
+/* "Dark" accents (selected chips, bulk bar, navy badges) become a raised grey so they stand out. */
+html.dark .theme-crm .bg-navy-900,
+html.dark .theme-crm .tone-navy,
+html.dark .theme-crm .btn-navy { background-color: #2c3036; }
+html.dark .theme-crm .border-navy-900 { border-color: #3a3e45; }
+html.dark .theme-crm .btn-navy:hover:not(:disabled),
+html.dark .theme-crm .hover\:bg-navy-800:hover { background-color: #3a3e45; }
+/* Search box in the top bar is translucent white */
+html.dark .theme-crm .bg-white\/70 { background-color: var(--surface); }
+/* Horizontal chip rows scroll by swipe; no scrollbar line under them on phones */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+html.dark .theme-crm .btn-danger:hover:not(:disabled) { background-color: var(--color-rose-500); }
+html.dark .theme-crm .panel { box-shadow: none; }
+
 @media print {
   aside, header, .no-print { display: none !important; }
   .theme-crm { background: #fff; }
   .panel { break-inside: avoid; box-shadow: none; }
+}
+
+/* ── Leaderboard tiers ─────────────────────────────────────────────
+   #1 Wolf, #2 Lion, #3 Eagle, #4–5 Fox, then Cub. Each tier sets a ring,
+   a tint, a glow and a gradient for its name; the wolf ring turns. */
+@property --tier-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.tier-wolf {
+  --tier-ring: conic-gradient(from var(--tier-angle), #f5c542, #fff4c8, #d99a06, #ff9f1c, #f5c542);
+  --tier-tint: rgb(245 197 66 / 0.1);
+  --tier-glow: rgb(245 180 30 / 0.55);
+  --tier-text: linear-gradient(100deg, #92400e, #d97706 30%, #b45309 50%, #d97706 70%, #92400e);
+}
+.tier-lion {
+  --tier-ring: linear-gradient(135deg, #cbd5e1, #f8fafc 45%, #94a3b8);
+  --tier-tint: rgb(148 163 184 / 0.1);
+  --tier-glow: rgb(148 163 184 / 0.5);
+  --tier-text: linear-gradient(100deg, #334155, #64748b 50%, #334155);
+}
+.tier-eagle {
+  --tier-ring: linear-gradient(135deg, #c2703d, #f6c79b 45%, #9a4a1c);
+  --tier-tint: rgb(194 112 61 / 0.1);
+  --tier-glow: rgb(214 120 60 / 0.5);
+  --tier-text: linear-gradient(100deg, #9a3412, #c2410c 50%, #9a3412);
+}
+.tier-fox {
+  --tier-ring: linear-gradient(135deg, #38bdf8, #818cf8);
+  --tier-tint: rgb(56 189 248 / 0.08);
+  --tier-glow: rgb(99 140 248 / 0.45);
+  --tier-text: linear-gradient(100deg, #0369a1, #4f46e5);
+}
+.tier-cub {
+  --tier-ring: linear-gradient(var(--line), var(--line));
+  --tier-tint: transparent;
+  --tier-glow: transparent;
+  --tier-text: linear-gradient(var(--muted), var(--muted));
+}
+html.dark .tier-wolf {
+  --tier-text: linear-gradient(100deg, #f5c542, #fff1b8 30%, #f59e0b 50%, #fff1b8 70%, #f5c542);
+  --tier-tint: rgb(245 197 66 / 0.08);
+}
+html.dark .tier-lion { --tier-text: linear-gradient(100deg, #e2e8f0, #94a3b8 50%, #e2e8f0); }
+html.dark .tier-eagle { --tier-text: linear-gradient(100deg, #fdba74, #f97316 50%, #fdba74); }
+html.dark .tier-fox { --tier-text: linear-gradient(100deg, #7dd3fc, #a5b4fc); }
+
+.tier-name {
+  background: var(--tier-text);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tier-wolf .tier-name {
+  animation: tier-text-shine 4s linear infinite;
+}
+
+/* Podium card: gradient border, soft tint, lift on hover */
+.tier-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--tier-tint), var(--tier-tint)) padding-box,
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--tier-ring) border-box;
+  box-shadow: 0 10px 30px -14px var(--tier-glow);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s;
+  animation: tier-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.tier-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -14px var(--tier-glow);
+}
+.tier-card.tier-lion { animation-delay: 0.08s; }
+.tier-card.tier-eagle { animation-delay: 0.16s; }
+.tier-card.tier-wolf {
+  animation: tier-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both, tier-spin 6s linear infinite;
+  box-shadow: 0 0 0 1px rgb(245 197 66 / 0.15), 0 16px 44px -12px var(--tier-glow);
+}
+/* a light sweep across the card */
+.tier-card::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -60%;
+  width: 45%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.22), transparent);
+  transform: skewX(-18deg) translateX(-120%);
+  animation: tier-sweep 4.5s ease-in-out 1s infinite;
+}
+html.dark .tier-card::after {
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.08), transparent);
+}
+.tier-card.tier-lion::after { animation-delay: 2.2s; animation-duration: 6s; }
+.tier-card.tier-eagle::after { animation-delay: 3.4s; animation-duration: 6s; }
+
+.tier-emblem {
+  display: inline-block;
+  line-height: 1;
+  filter: drop-shadow(0 6px 14px var(--tier-glow));
+  animation: tier-float 3.2s ease-in-out infinite;
+}
+.tier-lion .tier-emblem { animation-delay: 0.4s; }
+.tier-eagle .tier-emblem { animation-delay: 0.8s; }
+.tier-rank {
+  background: var(--tier-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tier-sparkle {
+  position: absolute;
+  color: #f5c542;
+  opacity: 0;
+  animation: tier-twinkle 2.8s ease-in-out infinite;
+}
+
+/* Pill next to names in the table */
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.5rem 0.1rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--tier-tint), var(--tier-tint)) padding-box,
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--tier-ring) border-box;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+.tier-badge.tier-wolf {
+  animation: tier-spin 6s linear infinite;
+  box-shadow: 0 0 12px -2px var(--tier-glow);
+}
+
+@keyframes tier-spin { to { --tier-angle: 360deg; } }
+@keyframes tier-text-shine { to { background-position: -220% 0; } }
+@keyframes tier-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes tier-rise {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tier-sweep {
+  0% { transform: skewX(-18deg) translateX(-120%); }
+  45%, 100% { transform: skewX(-18deg) translateX(420%); }
+}
+@keyframes tier-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
 }

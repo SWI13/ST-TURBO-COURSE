@@ -1,6 +1,17 @@
 export const crmAr = {
   app: { name: "نظام SM Academy" },
+  tier: {
+    name: { wolf: "الذئب", lion: "الأسد", eagle: "النسر", fox: "الثعلب", cub: "الشبل" },
+    hint: { wolf: "المركز 1", lion: "المركز 2", eagle: "المركز 3", fox: "المركز 4–5", cub: "المركز 6+" },
+  },
+  navShort: {
+    overview: "الرئيسية",
+    leads: "العملاء",
+    followups: "المتابعات",
+    sales: "التسجيلات",
+  },
   nav: {
+    more: "المزيد",
     overview: "لوحة القيادة",
     leads: "العملاء المحتملون",
     followups: "المتابعات",
@@ -83,6 +94,8 @@ export const crmAr = {
     secure: "بيانات العملاء والمتربصين خاصة. الدخول مقتصر على الموظفين المصرّح لهم.",
   },
   top: {
+    darkMode: "الوضع الداكن",
+    lightMode: "الوضع الفاتح",
     searchPlaceholder: "ابحث بالاسم أو الهاتف أو الدورة…",
     noMatches: "لا توجد نتائج.",
     groupLeads: "العملاء المحتملون",
@@ -240,6 +253,7 @@ export const crmAr = {
     noComparison: "لا مقارنة",
   },
   filters: {
+    title: "تصفية",
     period: "الفترة",
     from: "من",
     to: "إلى",

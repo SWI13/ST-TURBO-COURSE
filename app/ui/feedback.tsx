@@ -84,7 +84,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
           <p className="text-sm leading-relaxed text-navy-700">{pending?.body}</p>
         </Modal>
 
-        <div className="fixed z-[90] bottom-4 end-4 start-4 sm:start-auto flex flex-col gap-2 sm:w-96 pointer-events-none" aria-live="polite">
+        <div className="fixed z-[90] bottom-[calc(72px+env(safe-area-inset-bottom))] lg:bottom-4 end-4 start-4 sm:start-auto flex flex-col gap-2 sm:w-96 pointer-events-none" aria-live="polite">
           {toasts.map((toast) => {
             const Icon = toast.kind === "success" ? CircleCheck : toast.kind === "error" ? CircleAlert : Info;
             return (

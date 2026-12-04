@@ -10,6 +10,7 @@ import type { Route } from "./+types/root";
 import { I18nProvider, translate } from "./i18n";
 import { dirOf, isLocale, type Locale } from "./lib/constants";
 import { readCookie } from "./server/session.server";
+import { THEME_SCRIPT } from "./crm/theme";
 
 export const CRM_LOCALE_COOKIE = "crm_locale";
 
@@ -34,10 +35,11 @@ export const links: Route.LinksFunction = () => [
 export function Layout({ children }: { children: React.ReactNode }) {
   const locale = useLocale();
   return (
-    <html lang={locale} dir={dirOf(locale)}>
+    <html lang={locale} dir={dirOf(locale)} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <meta name="theme-color" content="#0a0b0d" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />

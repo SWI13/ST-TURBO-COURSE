@@ -1,6 +1,17 @@
 export const crmEn = {
   app: { name: "SM Academy CRM" },
+  tier: {
+    name: { wolf: "Wolf", lion: "Lion", eagle: "Eagle", fox: "Fox", cub: "Cub" },
+    hint: { wolf: "#1", lion: "#2", eagle: "#3", fox: "#4–5", cub: "#6+" },
+  },
+  navShort: {
+    overview: "Home",
+    leads: "Leads",
+    followups: "Follow-ups",
+    sales: "Sales",
+  },
   nav: {
+    more: "More",
     overview: "Overview",
     leads: "Leads",
     followups: "Follow-ups",
@@ -83,6 +94,8 @@ export const crmEn = {
     secure: "Prospect and student data is private. Access is limited to authorised employees.",
   },
   top: {
+    darkMode: "Dark mode",
+    lightMode: "Light mode",
     searchPlaceholder: "Search names, phone numbers, courses…",
     noMatches: "Nothing matches your search.",
     groupLeads: "Leads",
@@ -241,6 +254,7 @@ export const crmEn = {
     noComparison: "no comparison",
   },
   filters: {
+    title: "Filters",
     period: "Period",
     from: "From",
     to: "To",

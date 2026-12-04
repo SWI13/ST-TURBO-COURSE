@@ -49,7 +49,7 @@ export function StartDemoButton() {
   };
 
   return (
-    <button type="button" onClick={start} disabled={busy} className="btn btn-sm h-9 bg-fuchsia-600 text-white hover:bg-fuchsia-700 shadow-sm" title={t("crm.demo.startHint")}>
+    <button type="button" onClick={start} disabled={busy} className="btn btn-sm h-9 bg-fuchsia-600 text-white hover:bg-fuchsia-500 shadow-sm" title={t("crm.demo.startHint")}>
       {busy ? <Spinner /> : <Play className="size-4" />}
       <span className="hidden sm:inline">{busy ? t("crm.demo.starting") : t("crm.demo.start")}</span>
     </button>
@@ -100,7 +100,7 @@ export function DemoRunningControls() {
         {busy === "message" ? <Spinner /> : <MessageSquarePlus className="size-4" />}
         {t("crm.demo.newMessage")}
       </button>
-      <button type="button" onClick={end} disabled={busy !== null} className="btn btn-sm bg-fuchsia-700 text-white hover:bg-fuchsia-800">
+      <button type="button" onClick={end} disabled={busy !== null} className="btn btn-sm bg-fuchsia-600 text-white hover:bg-fuchsia-500">
         {busy === "end" ? <Spinner /> : <Square className="size-3.5" />}
         {t("crm.demo.end")}
       </button>

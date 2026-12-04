@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router";
-import { AlertTriangle, ArrowRightLeft, Columns3, Inbox, List, Plus, Search, X } from "lucide-react";
+import { AlertTriangle, ArrowRightLeft, CalendarClock, Columns3, Inbox, List, Plus, Search, SlidersHorizontal, X } from "lucide-react";
 import { STATUS_COLOR, api, ApiError, errorMessage } from "~/crm/api";
 import { ExportButton, SourceBadge, StaffSelect, StatusBadge, useCourseName, useStaffName } from "~/crm/common";
 import { AssignModal, NextStepFields, type NextStep } from "~/crm/lead-actions";
@@ -12,7 +12,7 @@ import { cn, formatDateTime, leadName, timeAgo } from "~/lib/format";
 import { formatPhone } from "~/lib/phone";
 import { isOverdueNow, leadFlags, pendingIndex, type LeadFlag } from "~/lib/stats";
 import type { Lead } from "~/lib/types";
-import { Badge, DemoBadge, EmptyState, Field, Modal, PageHeader, Segmented, Spinner } from "~/ui";
+import { Avatar, Badge, DemoBadge, EmptyState, Field, Modal, PageHeader, Segmented, Spinner } from "~/ui";
 import { useToast } from "~/ui/feedback";
 
 const VIEWS = ["all", "open", "unassigned", "no_next_step", "overdue", "neglected", "stale", "unread"] as const;
@@ -27,6 +27,7 @@ export default function LeadsPage() {
   const courseName = useCourseName();
   const [createOpen, setCreateOpen] = useState(false);
   const [assignIds, setAssignIds] = useState<string[] | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [limit, setLimit] = useState(PAGE);
 
@@ -105,6 +106,7 @@ export default function LeadsPage() {
   const visible = filtered.slice(0, limit);
   const allSelected = visible.length > 0 && visible.every((l) => selected.has(l.id));
   const filtersActive = !!(status || course || source || owner || from || to || priority || q);
+  const filterCount = [status, course, source, owner, from || to, priority].filter(Boolean).length;
 
   return (
     <PageBody>
@@ -124,7 +126,7 @@ export default function LeadsPage() {
         }
       />
 
-      <div className="flex gap-1.5 overflow-x-auto scroll-thin pb-1 -mx-1 px-1">
+      <div className="flex gap-1.5 overflow-x-auto no-scrollbar sm:scroll-thin pb-1 -mx-1 px-1">
         {VIEWS.filter((v) => v !== "unassigned" || can("leads.assign")).map((v) => {
           const n = viewCount(v);
           const warn = ["unassigned", "no_next_step", "overdue", "neglected"].includes(v) && n > 0;
@@ -148,8 +150,14 @@ export default function LeadsPage() {
       <div className="mt-3 panel p-3 flex flex-wrap items-center gap-2">
         <label className="relative flex-1 min-w-52">
           <Search className="absolute start-3 top-1/2 -translate-y-1/2 size-4 text-navy-400" />
-          <input className="input h-9 ps-9" value={q} onChange={(e) => setParam("q", e.target.value)} placeholder={t("crm.leads.search")} type="search" />
+          <input className="input h-10 sm:h-9 ps-9" value={q} onChange={(e) => setParam("q", e.target.value)} placeholder={t("crm.leads.search")} type="search" />
         </label>
+        <button type="button" className={cn("btn btn-secondary h-10 sm:hidden", filtersOpen && "border-[var(--accent)]")} onClick={() => setFiltersOpen((o) => !o)} aria-expanded={filtersOpen}>
+          <SlidersHorizontal className="size-4" />
+          {t("crm.filters.title")}
+          {filterCount > 0 && <span className="tabular text-[11px] font-bold px-1.5 rounded-full bg-brand-500 text-white">{filterCount}</span>}
+        </button>
+        <div className={cn("w-full sm:w-auto flex-wrap items-center gap-2", filtersOpen ? "flex" : "hidden sm:contents")}>
         <select className="input h-9 w-auto" value={status} onChange={(e) => setParam("status", e.target.value)} aria-label={t("crm.leads.status")}>
           <option value="">{t("crm.filters.allStatuses")}</option>
           {LEAD_STATUSES.map((s) => <option key={s} value={s}>{t(`crm.status.${s}`)}</option>)}
@@ -179,8 +187,9 @@ export default function LeadsPage() {
             {t("crm.filters.clear")}
           </button>
         )}
+        </div>
         <Segmented
-          className="ms-auto"
+          className="ms-auto hidden sm:flex"
           value={layout}
           onChange={(v) => setParam("layout", v === "list" ? "" : v)}
           options={[
@@ -208,7 +217,65 @@ export default function LeadsPage() {
       ) : layout === "board" ? (
         <Board leads={filtered} flagsOf={flagsOf} />
       ) : (
-        <section className="mt-4 panel overflow-hidden">
+        <>
+        <ul className="mt-4 grid gap-2 md:hidden">
+          {visible.map((lead) => {
+            const flags = flagsOf.get(lead.id) ?? [];
+            const next = (pending.get(lead.id) ?? []).sort((a, b) => a.dueAt.localeCompare(b.dueAt))[0];
+            const overdue = next ? isOverdueNow(next, data.settings.scoring, now) : false;
+            const unread = lead.unreadCount > 0;
+            return (
+              <li key={lead.id}>
+                <button
+                  type="button"
+                  onClick={() => openLead(lead.id)}
+                  className={cn("panel w-full text-start p-3.5 active:scale-[0.99] transition-transform", highlighted.has(lead.id) && "ring-2 ring-amber-300")}
+                >
+                  <div className="flex items-start gap-3">
+                    <Avatar name={leadName(lead)} />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <p className={cn("truncate text-[15px]", unread ? "font-bold" : "font-semibold")} dir="auto">{leadName(lead)}</p>
+                        <DemoBadge show={lead.isDemo} />
+                        {unread && <span className="ms-auto size-2.5 rounded-full bg-brand-500 shrink-0" title={t("crm.leads.view.unread")} />}
+                      </div>
+                      <p className="muted ltr-inline text-xs">{lead.phone ? formatPhone(lead.phone) : "—"}</p>
+                      {lead.lastMessageText && (
+                        <p className={cn("mt-1 truncate text-[13px]", unread ? "font-medium" : "muted")} dir="auto">{lead.lastMessageText}</p>
+                      )}
+                    </div>
+                  </div>
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+                    <StatusBadge status={lead.status} />
+                    {lead.courseId && <Badge tone="neutral">{courseName(lead.courseId)}</Badge>}
+                    {can("leads.view_all") && !lead.assignedTo && <Badge tone="amber">{t("crm.common.unassigned")}</Badge>}
+                    <span className={cn("ms-auto flex items-center gap-1 whitespace-nowrap", overdue ? "text-rose-700 font-semibold" : "muted")}>
+                      {next ? (
+                        <>
+                          <CalendarClock className="size-3.5" />
+                          {timeAgo(next.dueAt, locale, now)}
+                        </>
+                      ) : flags.includes("no_next_step") ? (
+                        <span className="flex items-center gap-1 text-amber-700 font-medium">
+                          <AlertTriangle className="size-3.5" />
+                          {t("crm.lead.noNextStep")}
+                        </span>
+                      ) : null}
+                    </span>
+                  </div>
+                </button>
+              </li>
+            );
+          })}
+          {filtered.length > limit && (
+            <li className="text-center pt-1">
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setLimit((n) => n + PAGE)}>
+                {t("crm.common.showMore", { n: filtered.length - limit })}
+              </button>
+            </li>
+          )}
+        </ul>
+        <section className="mt-4 panel overflow-hidden hidden md:block">
           <div className="overflow-x-auto scroll-thin">
             <table className="data-table text-[13px]">
               <thead>
@@ -295,6 +362,7 @@ export default function LeadsPage() {
             </div>
           )}
         </section>
+        </>
       )}
 
       {createOpen && <NewLeadModal onClose={() => setCreateOpen(false)} />}

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { Award, Crown, Info, Medal, Trophy } from "lucide-react";
+import { Info, Trophy } from "lucide-react";
 import { api } from "~/crm/api";
 import { ChartCard, DataTable, TargetMeter, TrendChart } from "~/crm/charts";
 import { formatMinutes, percent, useStaffName } from "~/crm/common";
 import { PageBody } from "~/crm/shell";
+import { Sparkles, TIER_EMBLEM, TierBadge, TierLegend, tierOf } from "~/crm/tiers";
 import { useCrm } from "~/crm/store";
 import { useI18n } from "~/i18n";
 import { cn, formatDzd, formatNumber, intlLocale } from "~/lib/format";
@@ -91,25 +92,45 @@ export default function PerformancePage() {
       {!board && !failed && <div className="mt-6 panel p-5"><SkeletonRows rows={5} /></div>}
 
       {board && podium.length > 0 && (
-        <div className="mt-5 grid sm:grid-cols-3 gap-3">
-          {podium.slice(0, 3).map((row) => (
-            <button
-              key={row.staffId}
-              type="button"
-              onClick={() => set("staff", row.staffId)}
-              className={cn("panel p-4 text-start flex items-center gap-3 hover:border-navy-300", row.rank === 1 && "border-amber-300 bg-amber-50/50")}
-            >
-              <span className="grid place-items-center size-10 rounded-full bg-white border border-[var(--line)]">
-                {row.rank === 1 ? <Crown className="size-5 text-amber-500" /> : row.rank === 2 ? <Medal className="size-5 text-navy-400" /> : <Award className="size-5 text-orange-700" />}
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="font-semibold truncate">{staffName(row.staffId)}</p>
-                <p className="text-xs muted">{metricLabel(row, by, t, locale)}</p>
-              </div>
-              <span className="text-2xl font-bold tabular">#{row.rank}</span>
-            </button>
-          ))}
-        </div>
+        <>
+          <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 items-end gap-3 sm:gap-4">
+            {podium.slice(0, 3).map((row) => {
+              const tier = tierOf(row.rank);
+              const top = row.rank === 1;
+              return (
+                <button
+                  key={row.staffId}
+                  type="button"
+                  onClick={() => set("staff", row.staffId)}
+                  className={cn(
+                    "tier-card text-center",
+                    `tier-${tier}`,
+                    top ? "col-span-2 sm:col-span-1 sm:order-2 px-5 pt-7 pb-6" : "px-3 sm:px-4 pt-5 pb-5",
+                    row.rank === 2 && "sm:order-1",
+                    row.rank === 3 && "sm:order-3",
+                  )}
+                >
+                  {top && <Sparkles />}
+                  <span className="relative z-[1] flex flex-col items-center">
+                    <span className={cn("tier-emblem", top ? "text-6xl" : "text-[2.75rem]")} aria-hidden>
+                      {TIER_EMBLEM[tier]}
+                    </span>
+                    <span className={cn("tier-name font-display font-extrabold uppercase tracking-[0.14em] mt-2", top ? "text-base" : "text-sm")}>
+                      {t(`crm.tier.name.${tier}`)}
+                    </span>
+                    <span className="mt-3 flex items-center gap-2 max-w-full">
+                      <Avatar name={staffName(row.staffId)} size="sm" />
+                      <span className={cn("font-semibold truncate", top && "text-lg")}>{staffName(row.staffId)}</span>
+                    </span>
+                    <span className="text-xs muted mt-1">{metricLabel(row, by, t, locale)}</span>
+                    <span className={cn("tier-rank tabular font-display font-black mt-3", top ? "text-4xl" : "text-2xl")}>#{row.rank}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <TierLegend />
+        </>
       )}
 
       {board && (
@@ -144,6 +165,7 @@ export default function PerformancePage() {
                         <span className="flex items-center gap-2">
                           <Avatar name={staffName(row.staffId)} size="sm" />
                           <span className="font-medium whitespace-nowrap">{staffName(row.staffId)}</span>
+                          {row.rank !== null && <TierBadge rank={row.rank} />}
                           {row.staffId === data.me.id && <Badge tone="neutral">{t("crm.performance.you")}</Badge>}
                         </span>
                       </td>

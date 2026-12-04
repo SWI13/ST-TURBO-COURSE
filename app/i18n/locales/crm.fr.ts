@@ -1,6 +1,17 @@
 export const crmFr = {
   app: { name: "CRM SM Academy" },
+  tier: {
+    name: { wolf: "Loup", lion: "Lion", eagle: "Aigle", fox: "Renard", cub: "Lionceau" },
+    hint: { wolf: "n°1", lion: "n°2", eagle: "n°3", fox: "n°4–5", cub: "n°6+" },
+  },
+  navShort: {
+    overview: "Accueil",
+    leads: "Prospects",
+    followups: "Relances",
+    sales: "Inscriptions",
+  },
   nav: {
+    more: "Plus",
     overview: "Tableau de bord",
     leads: "Prospects",
     followups: "Relances",
@@ -83,6 +94,8 @@ export const crmFr = {
     secure: "Les données des prospects et des stagiaires sont privées. Accès réservé aux employés autorisés.",
   },
   top: {
+    darkMode: "Mode sombre",
+    lightMode: "Mode clair",
     searchPlaceholder: "Rechercher noms, téléphones, formations…",
     noMatches: "Aucun résultat.",
     groupLeads: "Prospects",
@@ -240,6 +253,7 @@ export const crmFr = {
     noComparison: "pas de comparaison",
   },
   filters: {
+    title: "Filtres",
     period: "Période",
     from: "Du",
     to: "Au",

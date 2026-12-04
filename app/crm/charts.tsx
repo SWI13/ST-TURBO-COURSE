@@ -14,10 +14,11 @@ import { cn, formatNumber } from "~/lib/format";
  */
 export const SERIES = ["#257de0", "#f47230", "#00b894"] as const;
 export const ORDINAL = ["#84b9f3", "#519ced", "#257de0", "#1b64be", "#0f4a96"] as const;
-const INK = "#191919";
-const INK_2 = "#666666";
-const GRID = "#e7e7e7";
-const AXIS = "#c2c2c2";
+// Ink and grid follow the light/dark theme (defined in app.css).
+const INK = "var(--chart-ink)";
+const INK_2 = "var(--chart-ink-2)";
+const GRID = "var(--chart-grid)";
+const AXIS = "var(--chart-axis)";
 
 /** "Chart / table" switch every chart offers: the table is the accessible view. */
 function ViewToggle({ table, onChange }: { table: boolean; onChange: (table: boolean) => void }) {
@@ -349,7 +350,7 @@ export function TrendChart({
               <g>
                 <line x1={x(hover)} x2={x(hover)} y1={pad.top} y2={pad.top + innerH} stroke={AXIS} strokeWidth={1} strokeDasharray="3 3" />
                 {series.map((s, si) => (
-                  <circle key={s.key} cx={x(hover)} cy={y(s.points[hover]?.value ?? 0)} r={4.5} fill={SERIES[si % SERIES.length]} stroke="#fff" strokeWidth={2} />
+                  <circle key={s.key} cx={x(hover)} cy={y(s.points[hover]?.value ?? 0)} r={4.5} fill={SERIES[si % SERIES.length]} stroke="var(--surface)" strokeWidth={2} />
                 ))}
               </g>
             )}

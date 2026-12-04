@@ -41,6 +41,7 @@ import { useToast } from "~/ui/feedback";
 import { api, errorMessage } from "./api";
 import { DemoRunningControls, StartDemoButton } from "./demo-controls";
 import { useCrm } from "./store";
+import { ThemeToggle } from "./theme";
 
 const LOCALE_LABEL: Record<Locale, string> = { ar: "العربية", fr: "Français", en: "English" };
 
@@ -463,7 +464,7 @@ function ChangePasswordModal({ open, onClose }: { open: boolean; onClose: () => 
 
 function ProfileMenu() {
   const { t } = useI18n();
-  const { data } = useCrm();
+  const { data, sound, setSound } = useCrm();
   const { open, setOpen, ref } = usePopover();
   const [passwordOpen, setPasswordOpen] = useState(false);
   const signOut = async () => {
@@ -489,6 +490,11 @@ function ProfileMenu() {
             <KeyRound className="size-4 text-navy-400" />
             {t("crm.auth.changePassword")}
           </button>
+          {/* On phones the sound switch lives here, to keep the top bar light. */}
+          <button type="button" role="menuitem" className="sm:hidden w-full flex items-center gap-2.5 px-3 h-9 rounded-lg text-sm hover:bg-sand-100" onClick={() => setSound(!sound)}>
+            {sound ? <Volume2 className="size-4 text-navy-400" /> : <VolumeX className="size-4 text-navy-400" />}
+            {sound ? t("crm.top.soundOn") : t("crm.top.soundOff")}
+          </button>
           <button type="button" role="menuitem" className="w-full flex items-center gap-2.5 px-3 h-9 rounded-lg text-sm text-rose-700 hover:bg-rose-50" onClick={signOut}>
             <LogOut className="size-4 rtl:-scale-x-100" />
             {t("crm.auth.signOut")}
@@ -500,20 +506,60 @@ function ProfileMenu() {
   );
 }
 
-export function Topbar({ onMenu }: { onMenu: () => void }) {
+/** Phones and tablets: the daily screens one tap away, like a native app. "More" opens the full menu. */
+export function BottomNav({ onMore }: { onMore: () => void }) {
+  const { t } = useI18n();
+  const { data, can, now } = useCrm();
+  const unread = data.leads.filter((l) => l.unreadCount > 0).length;
+  const overdue = data.followups.filter((f) => isOverdueNow(f, data.settings.scoring, now)).length;
+  const badge: Record<string, number> = { leads: unread, followups: overdue };
+  const allowed = (cap?: Capability | Capability[]) => !cap || (Array.isArray(cap) ? cap.some((c) => can(c)) : can(cap));
+  const items = NAV[0].items.filter((item) => ["overview", "leads", "followups", "sales"].includes(item.key) && allowed(item.cap));
+  const cell = "relative flex flex-col items-center justify-center gap-1 h-[60px] text-[11px] font-medium transition-colors";
+  return (
+    <nav
+      className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_94%,transparent)] backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
+      aria-label={t("crm.nav.menu")}
+    >
+      <ul className="grid" style={{ gridTemplateColumns: `repeat(${items.length + 1}, minmax(0, 1fr))` }}>
+        {items.map(({ to, key, icon: Icon, end }) => (
+          <li key={to}>
+            <NavLink to={to} end={end} className={({ isActive }) => cn(cell, isActive ? "text-[var(--accent)]" : "muted")}>
+              <span className="relative">
+                <Icon className="size-[22px]" />
+                {badge[key] > 0 && (
+                  <span className="absolute -top-1.5 -end-2.5 tabular text-[10px] font-bold leading-4 min-w-4 h-4 px-1 rounded-full bg-brand-500 text-white text-center">
+                    {badge[key] > 99 ? "99+" : badge[key]}
+                  </span>
+                )}
+              </span>
+              <span className="truncate max-w-full px-1">{t(`crm.navShort.${key}`)}</span>
+            </NavLink>
+          </li>
+        ))}
+        <li>
+          <button type="button" onClick={onMore} className={cn(cell, "w-full muted")}>
+            <Menu className="size-[22px]" />
+            <span>{t("crm.nav.more")}</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  );
+}
+
+export function Topbar() {
   const { t } = useI18n();
   const { sound, setSound } = useCrm();
   return (
     <header className="sticky top-0 z-30 h-16 flex items-center gap-2 sm:gap-3 px-4 sm:px-6 bg-[color-mix(in_srgb,var(--canvas)_88%,transparent)] backdrop-blur border-b border-[var(--line)]">
-      <button type="button" className="icon-btn lg:hidden" onClick={onMenu} aria-label={t("crm.nav.menu")}>
-        <Menu className="size-5" />
-      </button>
       <GlobalSearch />
       <div className="ms-auto flex items-center gap-0.5 sm:gap-1">
         <StartDemoButton />
-        <button type="button" className="icon-btn" onClick={() => setSound(!sound)} aria-pressed={sound} aria-label={sound ? t("crm.top.soundOn") : t("crm.top.soundOff")} title={sound ? t("crm.top.soundOn") : t("crm.top.soundOff")}>
+        <button type="button" className="icon-btn hidden sm:inline-flex" onClick={() => setSound(!sound)} aria-pressed={sound} aria-label={sound ? t("crm.top.soundOn") : t("crm.top.soundOff")} title={sound ? t("crm.top.soundOn") : t("crm.top.soundOff")}>
           {sound ? <Volume2 className="size-5" /> : <VolumeX className="size-5" />}
         </button>
+        <ThemeToggle />
         <LanguageMenu />
         <NotificationsMenu />
         <ProfileMenu />
