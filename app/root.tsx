@@ -24,7 +24,12 @@ function useLocale(): Locale {
   return data?.crmLocale ?? "ar";
 }
 
-export const links: Route.LinksFunction = () => [{ rel: "icon", href: "/assets/img/sm-academy-logo.png", type: "image/png" }];
+// The CRM installs as a phone app (PWA): Android "Install app", iPhone "Add to Home Screen".
+export const links: Route.LinksFunction = () => [
+  { rel: "icon", href: "/app/icon-192.png", type: "image/png" },
+  { rel: "manifest", href: "/app/manifest.webmanifest" },
+  { rel: "apple-touch-icon", href: "/app/apple-touch-icon.png" },
+];
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const locale = useLocale();
@@ -33,6 +38,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#0a0b0d" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="SM CRM" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black" />
         <Meta />
         <Links />
       </head>

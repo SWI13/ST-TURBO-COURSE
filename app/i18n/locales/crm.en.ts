@@ -975,4 +975,11 @@ export const crmEn = {
     crashBody: "Reload the page. If it continues, contact the academy administrator.",
     notFoundBody: "The page you are looking for does not exist.",
   },
+  install: {
+    title: "Install the SM CRM app",
+    body: "Open it from your home screen like any app, full screen.",
+    button: "Install",
+    iosStep1: "Tap",
+    iosStep2: "then “Add to Home Screen”.",
+  },
 };

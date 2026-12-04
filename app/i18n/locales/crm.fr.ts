@@ -962,4 +962,11 @@ export const crmFr = {
     crashBody: "Rechargez la page. Si le problème continue, contactez l'administrateur de l'académie.",
     notFoundBody: "La page demandée n'existe pas.",
   },
+  install: {
+    title: "Installer l'application SM CRM",
+    body: "Ouvrez-la depuis l'écran d'accueil comme une vraie application, en plein écran.",
+    button: "Installer",
+    iosStep1: "Touchez",
+    iosStep2: "puis « Sur l'écran d'accueil ».",
+  },
 };

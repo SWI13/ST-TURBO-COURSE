@@ -73,6 +73,7 @@ const server = spawn(process.execPath, [path.join(root, "node_modules/@react-rou
   env: {
     ...process.env,
     DATA_DIR: dataDir,
+    ADMIN_USERNAME: "", // a local .env must not replace the test owner
     ADMIN_EMAIL: cfg.adminEmail,
     ADMIN_PASSWORD: cfg.adminPassword,
     ADMIN_NAME: "Acceptance Admin",

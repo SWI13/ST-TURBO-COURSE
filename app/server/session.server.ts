@@ -15,7 +15,9 @@ import { ConflictError, getStore } from "./store/index.server";
  */
 
 const COOKIE = "crm_session";
-const MAX_AGE = 60 * 60 * 24 * 7; // 7 days
+// 30 days, so the phone app does not ask for the password every week. A deactivated
+// employee still loses access at once: the account is re-checked on every request.
+const MAX_AGE = 60 * 60 * 24 * 30;
 
 const sign = (value: string) => createHmac("sha256", env.sessionSecret).update(value).digest("base64url");
 
