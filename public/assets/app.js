@@ -316,6 +316,22 @@
       const notes = form.querySelector('#notes');
       const typed = notes ? notes.value : '';
       if (notes && window.SIGNUP_SOURCE) notes.value = (typed ? typed + ' ' : '') + '[المصدر: ' + window.SIGNUP_SOURCE + ']';
+      // Copy to the SM Academy CRM (same domain). The Google Sheet stays as the backup copy.
+      try {
+        const val = (id) => { const el = form.querySelector('#' + id); return el ? el.value.trim() : ''; };
+        fetch('/api/public/lead', {
+          method: 'POST',
+          keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: val('name'), phone: val('phone'), email: val('email') || null,
+            course: root.dataset.course || null, notes: typed.trim() || null,
+            experience: val('experience') || null, workedBefore: val('workedBefore') || null, hasCertificate: val('hasCertificate') || null,
+            utmSource: params.get('utm_source'), utmCampaign: params.get('utm_campaign'), utmContent: params.get('utm_content'),
+            variant: params.get('v'), fbclid: params.has('fbclid'),
+          }),
+        }).catch(() => {});
+      } catch (e) { /* the Sheet submission below still runs */ }
       form.submit();
       if (notes) notes.value = typed;
 
