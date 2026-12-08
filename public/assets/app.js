@@ -366,4 +366,9 @@
   setupChoiceGroups();
   setupForm();
   setupReveal();
+
+  // Meta Pixel: a tap on WhatsApp or the phone number.
+  document.addEventListener('click', (e) => {
+    if (window.fbq && e.target.closest('a[href*="wa.me"], a[href*="whatsapp"], a[href^="tel:"]')) window.fbq('track', 'Contact');
+  });
 })();
